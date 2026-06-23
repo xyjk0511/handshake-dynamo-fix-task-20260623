@@ -1,0 +1,41 @@
+{
+  "reportFormat": "CTRF",
+  "specVersion": "1.0.0",
+  "results": {
+    "tool": {
+      "name": "log-report-verifier"
+    },
+    "summary": {
+      "tests": 5,
+      "passed": 0,
+      "failed": 5
+    },
+    "tests": [
+      {
+        "name": "criterion 1: report file exists",
+        "status": "failed",
+        "message": "Expected /app/report.json to exist."
+      },
+      {
+        "name": "criterion 2: report is a UTF-8 JSON object",
+        "status": "failed",
+        "message": "Cannot validate JSON because /app/report.json is missing."
+      },
+      {
+        "name": "criterion 3: report keys are exact",
+        "status": "failed",
+        "message": "Cannot validate keys because the JSON object is invalid."
+      },
+      {
+        "name": "criterion 4: request and IP counts are correct",
+        "status": "failed",
+        "message": "Cannot validate total_requests and unique_ips because the JSON object is invalid."
+      },
+      {
+        "name": "criterion 5: top_path is correct",
+        "status": "failed",
+        "message": "Cannot validate top_path because the JSON object is invalid."
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "reportFormat": "CTRF",
+  "specVersion": "1.0.0",
+  "results": {
+    "tool": {
+      "name": "log-report-verifier"
+    },
+    "summary": {
+      "tests": 5,
+      "passed": 4,
+      "failed": 1
+    },
+    "tests": [
+      {
+        "name": "criterion 1: report file exists",
+        "status": "passed",
+        "message": "Expected /app/report.json to exist."
+      },
+      {
+        "name": "criterion 2: report is a UTF-8 JSON object",
+        "status": "passed",
+        "message": "report.json is a valid UTF-8 JSON object."
+      },
+      {
+        "name": "criterion 3: report keys are exact",
+        "status": "passed",
+        "message": "Expected keys ['top_path', 'total_requests', 'unique_ips'], got ['top_path', 'total_requests', 'unique_ips']."
+      },
+      {
+        "name": "criterion 4: request and IP counts are correct",
+        "status": "failed",
+        "message": "Expected total_requests=6, got 999; expected unique_ips=3, got 3."
+      },
+      {
+        "name": "criterion 5: top_path is correct",
+        "status": "passed",
+        "message": "Expected top_path='/index.html', got '/index.html'."
+      }
+    ]
+  }
+}
